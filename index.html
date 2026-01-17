@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+</head>
+<body>
+
+<h2>Student Management System</h2>
+
+<input type="text" id="name" placeholder="Student Name">
+<input type="text" id="usn" placeholder="USN">
+<button onclick="addStudent()">Add Student</button>
+
+<ul id="list"></ul>
+
+<script>
+function addStudent() {
+    let name = document.getElementById("name").value;
+    let usn = document.getElementById("usn").value;
+
+    if (name === "" || usn === "") {
+        alert("Please enter all details");
+        return;
+    }
+
+    let li = document.createElement("li");
+    li.innerText = name + " - " + usn;
+    document.getElementById("list").appendChild(li);
+
+    document.getElementById("name").value = "";
+    document.getElementById("usn").value = "";
+}
+</script>
+
+</body>
+</html>
